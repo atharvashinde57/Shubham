@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ══════════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════════ */
+:root {
+  --bg:          #0a0a0a;
+  --card:        #111111;
+  --surface:     #1a1a1a;
+  --border:      #222222;
+  --red:         #cc0000;
+  --red-bright:  #ff1a1a;
+  --red-glow:    rgba(204,0,0,0.45);
+  --white:       #ffffff;
+  --white-dim:   #c8c8c8;
+  --muted:       #666666;
+}
+
+/* ══════════════════════════════════════════
+   RESET
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  background-image:
+    linear-gradient(rgba(204,0,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204,0,0,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════════ */
+.cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--red-bright);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px 2px var(--red-bright), 0 0 14px 4px var(--red);
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px 1px var(--red-glow), inset 0 0 8px 1px var(--red-glow);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 55deg,
+    rgba(204,0,0,0.3) 55deg 85deg,
+    transparent 85deg 175deg,
+    rgba(255,26,26,0.35) 175deg 205deg,
+    transparent 205deg 360deg
+  );
+  animation: ring-spin 3s linear infinite;
+  transition: width .2s ease, height .2s ease, box-shadow .2s ease;
+}
+
+@keyframes ring-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.cursor-ring.ring-hover {
+  width: 54px; height: 54px;
+  border-color: var(--red-bright);
+  box-shadow: 0 0 18px 5px var(--red-bright), inset 0 0 16px 3px rgba(255,26,26,0.2);
+}
+
+.cursor-ring.ring-click {
+  width: 22px; height: 22px;
+  border-color: #fff;
+  box-shadow: 0 0 22px 8px var(--red-bright);
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+/* ══════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════ */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp .5s ease both;
+}
+
+/* animated red scanline */
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--red-bright), var(--red), transparent);
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  from { left: -100%; }
+  to   { left:  100%; }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  padding: 18px 32px;
+  gap: 24px;
+}
+
+/* SVG Logo */
+.logo-box { flex-shrink: 0; }
+
+.logo-svg {
+  width: 155px; height: 58px;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(204,0,0,0.5));
+  transition: filter .3s ease;
+}
+
+.logo-svg:hover {
+  filter: drop-shadow(0 0 18px rgba(255,26,26,0.9));
+}
+
+/* Title */
+.header-title-wrap { flex: 1; text-align: center; }
+
+.site-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: .12em;
+  color: var(--white);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 rgba(204,0,0,0.3);
+  line-height: 1;
+}
+
+/* Welcome line */
+.welcome-line {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .82rem;
+  color: var(--red);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  padding: 8px 32px 18px;
+  opacity: .9;
+}
+
+.welcome-line::before { content: '> '; color: var(--muted); }
+
+/* ══════════════════════════════════════════
+   PROFILE SECTION
+══════════════════════════════════════════ */
+.profile-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 32px;
+  animation: fadeUp .6s .15s ease both;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 80px rgba(204,0,0,0.03);
+}
+
+/* left red stripe */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--red-bright), var(--red), transparent);
+}
+
+/* top red line */
+.profile-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--red) 0%, transparent 55%);
+}
+
+/* ── Left column: avatar ── */
+.profile-left {
+  flex-shrink: 0;
+  width: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 28px;
+}
+
+/* Avatar wrapper — fixed square so ring + image stay centered */
+.avatar-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spinning neon ring */
+.neon-spin-ring {
+  position: absolute;
+  inset: -7px;                  /* ring sits 7px outside the image */
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--red-bright)  0deg,
+    var(--red)         80deg,
+    transparent       110deg,
+    transparent       180deg,
+    var(--red)        200deg,
+    var(--red-bright) 270deg,
+    transparent       300deg,
+    transparent       360deg
+  );
+  animation: neon-spin 3.5s linear infinite;
+  z-index: 0;
+}
+
+/* mask inner so ring becomes a border */
+.neon-spin-ring::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--card);
+  z-index: 1;
+}
+
+@keyframes neon-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Circular image — sits on top of ring */
+.avatar-img {
+  position: relative;
+  z-index: 2;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+
+  /* start black & white */
+  filter: grayscale(100%) contrast(1.05) brightness(.95);
+  transition: filter .5s ease, box-shadow .5s ease, transform .4s ease;
+
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--red),
+    0 0 18px 4px var(--red-glow);
+}
+
+/* hover → full colour + neon explosion */
+.avatar-img:hover {
+  filter: grayscale(0%) contrast(1.08) brightness(1.05) saturate(1.15);
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--red-bright),
+    0 0 28px 10px var(--red-bright),
+    0 0 55px 20px rgba(204,0,0,0.45),
+    0 0 90px 30px rgba(204,0,0,0.2);
+}
+
+/* pause spin on hover */
+.profile-left:hover .neon-spin-ring {
+  animation-play-state: paused;
+}
+
+/* ── Right column: bio ── */
+.profile-right {
+  flex: 1;
+  padding: 40px 44px 40px 32px;
+  border-left: 1px solid var(--border);
+  position: relative;
+}
+
+.profile-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .35em;
+  color: var(--red);
+  opacity: .55;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.bio-text {
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--white-dim);
+  line-height: 1.85;
+  letter-spacing: .03em;
+  margin-bottom: 28px;
+}
+
+.drop-cap {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  color: var(--red);
+  float: left;
+  line-height: .72;
+  margin-right: 7px;
+  margin-top: 5px;
+  text-shadow: 0 0 20px var(--red-glow);
+}
+
+/* Audio */
+.audio-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+.audio-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .62rem;
+  color: var(--muted);
+  letter-spacing: .2em;
+}
+
+audio {
+  width: 100%;
+  max-width: 320px;
+  height: 36px;
+  accent-color: var(--red);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 2px;
+  padding: 3px 8px;
+  display: block;
+  outline: none;
+}
+
+/* ══════════════════════════════════════════
+   VIDEOS SECTION
+══════════════════════════════════════════ */
+.videos-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 32px 70px;
+  animation: fadeUp .7s .25s ease both;
+}
+
+.videos-header {
+  margin-bottom: 36px;
+  padding-left: 16px;
+  border-left: 3px solid var(--red);
+}
+
+.section-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .68rem;
+  color: var(--red);
+  letter-spacing: .3em;
+  opacity: .7;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.videos-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: .1em;
+  color: var(--white);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 rgba(204,0,0,0.3);
+  margin-bottom: 6px;
+}
+
+.videos-subtitle {
+  font-size: .92rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.video-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.video-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--red), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+
+.video-card:hover::before  { transform: scaleX(1); }
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(204,0,0,0.2);
+}
+
+.video-ep {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .58rem;
+  color: var(--red);
+  letter-spacing: .25em;
+  padding: 10px 14px 5px;
+  opacity: .7;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+.video-meta {
+  padding: 11px 14px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.video-cat {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .56rem;
+  letter-spacing: .18em;
+  color: var(--red);
+  background: rgba(204,0,0,0.08);
+  padding: 2px 8px;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.video-name {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--white-dim);
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════
+   ANIMATION
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .videos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 660px) {
+  .header-inner { padding: 14px 18px; gap: 14px; }
+  .site-title   { font-size: 1.6rem; }
+
+  .profile-section { padding: 32px 16px; }
+  .profile-card     { flex-direction: column; }
+  .profile-left     { width: 100%; padding: 36px 20px 20px; }
+  .profile-right    { border-left: none; border-top: 1px solid var(--border); padding: 28px 24px 36px; }
+
+  .videos-section { padding: 16px 16px 50px; }
+  .videos-grid    { grid-template-columns: 1fr; }
+}
